@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Tab to Discord",
+  "version": "1.0.0",
+  "description": "Plays the sound of this tab in your Discord voice channel.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAorRmVLNVq8UNDtWdb1AaJFMrsHigjLoJhxXnQLxzBKbj/OJ4f/wILsPltWhO1cGMQE77Bx7ISvLJvWY7vemFxXE4s0ylC2yPMZbfzk0q7Vu8x2ZRFipn501iR5+mbiGXl8iN4Fow/SieIFrrY/JAaEAZZb2uNThfXC/9GwrN81LmJjEOsnWqAp6KjKZo//ujHZDc5hRVKOSgyaEYsceAia6veRK3/6UfHQUWsyoubvO1SN5vMvGoDsUhDmX7T5gH2HzM8sT/G+Fow9/fIOcPMTOHxGHX7QCEU/MuPGmWnFCVczq5gmrT4XY6zDmf1QezJjXStWSWvzjj0MJbanmTBQIDAQAB",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "activeTab",
+    "offscreen",
+    "storage",
+    "tabCapture"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "badge.js"
+  },
+  "action": {
+    "default_title": "Tab to Discord",
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}

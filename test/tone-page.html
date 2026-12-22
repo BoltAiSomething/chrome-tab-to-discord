@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Test tones</title>
+<!-- Left 440 Hz, right 660 Hz, and a tick every 5 seconds whose exact moment is written down in `ticks`. -->
+<script>
+const context = new AudioContext({ sampleRate: 48000 }), both = new ChannelMergerNode(context, { numberOfInputs: 2 });
+for (const [side, frequency] of [440, 660].entries()) {
+  const tone = new OscillatorNode(context, { frequency });
+  tone.connect(new GainNode(context, { gain: 0.25 })).connect(both, 0, side);
+  tone.start();
+}
+both.connect(context.destination);
+const ticks = [];
+let next = Math.ceil(context.currentTime) + 2;
+function plan() {
+  const wall = performance.timeOrigin + performance.now(), at = context.currentTime;
+  if (next - at < 1) {
+    const tick = new OscillatorNode(context, { frequency: 6000 }), level = new GainNode(context, { gain: 0.5 });
+    tick.connect(level).connect(context.destination);
+    tick.start(next); tick.stop(next + 0.01);
+    ticks.push(wall + (next - at) * 1000);
+    next += 5;
+  }
+}
+setInterval(plan, 250);
+</script>

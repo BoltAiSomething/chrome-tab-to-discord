@@ -1,0 +1,29 @@
+:root {
+  color-scheme: dark;
+  --ground: #17201d; --raised: #22302b; --line: #3a4c45; --text: #edf3ee; --soft: #a9bab1;
+  --go: #f2b84b; --go-text: #221803; --live: #63d391; --bad: #ff9d8a;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { width: 320px; margin: 0; padding: 16px; background: var(--ground); color: var(--text); font: 14px/1.4 "Segoe UI", system-ui, sans-serif; }
+p { margin: 0; }
+#notice { padding: 10px 12px; margin-bottom: 14px; background: var(--raised); border-left: 3px solid var(--go); white-space: pre-line; }
+#notice.bad { border-color: var(--bad); }
+#notice:last-child, #notice:has(~ #controls[hidden]):has(+ #setup[hidden]) { margin-bottom: 0; }
+#setup { color: var(--go); font-weight: 600; }
+#now { display: flex; gap: 10px; align-items: baseline; font-size: 15px; font-weight: 600; margin-bottom: 16px; overflow-wrap: anywhere; }
+#light { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+.live #light { background: var(--live); box-shadow: 0 0 0 4px rgb(99 211 145 / .2); }
+label { display: flex; justify-content: space-between; color: var(--soft); font-size: 13px; margin-bottom: 5px; }
+select { width: 100%; padding: 8px; margin-bottom: 14px; color: var(--text); background: var(--raised); border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+input[type=range] { width: 100%; margin: 0 0 12px; accent-color: var(--go); }
+output { color: var(--text); font-variant-numeric: tabular-nums; }
+.switch { justify-content: flex-start; gap: 8px; align-items: center; color: var(--text); font-size: 14px; margin-bottom: 2px; }
+.hint { margin: 0 0 16px 24px; color: var(--soft); font-size: 12px; }
+.switch input { margin: 0; width: 16px; height: 16px; accent-color: var(--go); }
+button { width: 100%; padding: 11px; border: 0; border-radius: 6px; font: inherit; font-weight: 650; cursor: pointer; background: var(--go); color: var(--go-text); }
+.live #go { background: var(--raised); color: var(--text); border: 1px solid var(--line); }
+#swap { margin-top: 8px; }
+button:disabled { opacity: .45; cursor: default; }
+button:hover:not(:disabled) { filter: brightness(1.1); }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tab to Discord: setup</title>
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/setup.css">
+<body>
+<header>
+  <h1>Tab to Discord</h1>
+  <p id="summary" role="status">Looking at how things stand...</p>
+</header>
+
+<ol id="steps">
+  <li id="bot">
+    <h2>Connect a Discord bot</h2>
+    <p class="done-text" id="bot-done"></p>
+    <div class="body">
+      <p>The bot is who your friends see in the voice channel. It's free, and it's yours alone.</p>
+      <details id="new-bot" open>
+        <summary>I need a new bot</summary>
+        <ol>
+          <li><a href="https://discord.com/developers/applications" target="_blank" rel="noopener noreferrer">Open Discord's developer page</a> and log in.</li>
+          <li>Click <b>New Application</b>. Type the name your friends should see, tick the box if you agree to Discord's terms, and click <b>Create</b>.</li>
+          <li>Click <b>Bot</b> in the menu on the left.</li>
+          <li>Click <b>Reset Token</b>, then <b>Yes, do it!</b> Discord may ask for your password or a code.</li>
+          <li>Click <b>Copy</b>, come back here, and paste it below.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>I already have a bot</summary>
+        <p>Did you save its token somewhere? Paste it below.</p>
+        <p>Not saved? Discord shows a token only once, and programs like Kenku FM don't let you copy theirs. Open the bot on <a href="https://discord.com/developers/applications" target="_blank" rel="noopener noreferrer">Discord's developer page</a>, click <b>Bot</b>, then <b>Reset Token</b>, and copy the new one.</p>
+        <p class="care"><b>A reset stops the old token everywhere.</b> Another program that uses this bot needs the new one too. And let only one program play through the bot at a time.</p>
+      </details>
+      <form id="token-form">
+        <label for="token">Bot token</label>
+        <div class="row">
+          <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="Paste it here">
+          <button id="connect" type="submit">Connect</button>
+        </div>
+        <p id="problem" role="alert" hidden></p>
+        <p class="small">The token is the bot's password. It's saved on this PC only and goes to nobody but Discord. Never put it in a chat.</p>
+      </form>
+    </div>
+    <p class="after"><button class="link" id="change" type="button">Use another bot</button> <button class="link" id="forget" type="button">Forget this bot on this PC</button></p>
+  </li>
+
+  <li id="server">
+    <h2>Invite it to your Discord server</h2>
+    <p class="done-text" id="server-done"></p>
+    <div class="body">
+      <p>Click the button, pick your server, then <b>Continue</b> and <b>Authorize</b>. You need the <b>Manage Server</b> right there. The bot asks for three rights: see channels, join, and speak.</p>
+      <p><a class="button" id="invite" target="_blank" rel="noopener noreferrer">Invite the bot</a></p>
+    </div>
+    <p class="after"><a id="invite-more" target="_blank" rel="noopener noreferrer">Invite it to another server</a></p>
+  </li>
+
+  <li id="extension">
+    <h2>Add the extension to Chrome</h2>
+    <p class="done-text">Chrome has it.</p>
+    <div class="body">
+      <ol>
+        <li>Copy this address and open it in a new tab: <span class="copy"><code>chrome://extensions</code><button type="button" data-copy="chrome://extensions">Copy</button></span></li>
+        <li>Turn on <b>Developer mode</b>, at the top right.</li>
+        <li>Click <b>Load unpacked</b>, at the top left. Paste this folder into the bar at the top of the window that opens, press Enter, and click <b>Select Folder</b>: <span class="copy"><code id="folder"></code><button type="button" id="copy-folder">Copy</button></span></li>
+        <li>Click the puzzle piece next to the address bar, then the pin behind <b>Tab to Discord</b>.</li>
+        <li>Click its new button once. This step then gets its tick.</li>
+      </ol>
+      <p class="small">Keep this folder where it is. Chrome loads the extension from it each time.</p>
+    </div>
+  </li>
+
+  <li id="play">
+    <h2>Play something</h2>
+    <div class="body">
+      <p>Open a tab with music, click <b>Tab to Discord</b>, pick the voice channel, and press <b>Play this tab in Discord</b>.</p>
+      <p class="small">In the voice channel yourself? Turn off <b>I want to hear it too</b>, or you hear the music twice.</p>
+      <p class="small">Next time: start the helper, and go straight to the music. You don't need this page for it.</p>
+    </div>
+  </li>
+</ol>
+</body>
+<script type="module" src="/setup.js"></script>
+</html>

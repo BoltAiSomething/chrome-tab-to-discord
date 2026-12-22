@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Tab to Discord</title>
+<link rel="stylesheet" href="popup.css">
+<body>
+  <p id="notice" role="status" hidden></p>
+  <a id="setup" href="#" hidden>Open the setup page</a>
+
+  <form id="controls" hidden>
+    <p id="now"><span id="light" aria-hidden="true"></span><span id="what"></span></p>
+
+    <label for="channel">Voice channel</label>
+    <select id="channel"></select>
+
+    <label for="volume">Volume for your friends <output id="percent" for="volume"></output></label>
+    <input id="volume" type="range" min="0" max="100" step="1">
+
+    <label class="switch"><input id="hear" type="checkbox"> I want to hear it too</label>
+    <p class="hint">In the voice channel yourself? Turn this off, or you hear it twice.</p>
+
+    <button id="go" type="submit"></button>
+    <button id="swap" type="button" hidden>Play this tab instead</button>
+  </form>
+</body>
+<script type="module" src="popup.js"></script>
+</html>
